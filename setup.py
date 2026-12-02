@@ -15,6 +15,7 @@ setup(
     long_description=LONG_DESCRIPTION,
     long_description_content_type='text/markdown',
     packages=find_packages(),
+    package_data={'rockmapper': ['logo.png']},
     # data_files=[("pingmapper_config", ["pingmapper/default_params.json"])],
     classifiers=[
         "Development Status :: 2 - Pre-Alpha",
@@ -41,7 +42,7 @@ setup(
         "oceanography",
         "limnology",],
     python_requires="<3.13",
-    install_requires=['pinginstaller', 'pingwizard'],
+    install_requires=['pinginstaller', 'pingwizard', 'FreeSimpleGUI'],
     project_urls={
         "Issues": "https://github.com/PINGEcosystem/RockMapper/issues",
         "GitHub":"https://github.com/PINGEcosystem/RockMapper",

@@ -7,21 +7,27 @@ Copyright (c) 2025 Cameron S. Bodine
 import os, sys, time
 from os import cpu_count
 from glob import glob
-import pandas as pd
-import geopandas as gpd
 import json
 import shutil
 import requests, zipfile
-from joblib import Parallel, delayed
-from tqdm import tqdm
-
-from rockmapper.utils import printUsage#, avg_npz_files, map_npzs
 
 # Debug
 pingTilePath = os.path.normpath('../PINGTile')
 pingTilePath = os.path.abspath(pingTilePath)
 sys.path.insert(0, pingTilePath)
 sys.path.insert(0, 'src')
+
+from pingtile.runtime import configure_geo_data_paths
+
+# Set PROJ/GDAL paths before geospatial dependencies are imported.
+configure_geo_data_paths()
+
+import pandas as pd
+import geopandas as gpd
+from joblib import Parallel, delayed
+from tqdm import tqdm
+
+from rockmapper.utils import printUsage#, avg_npz_files, map_npzs
 debug = True
 
 pingSegPath = os.path.normpath('../PINGSeg')

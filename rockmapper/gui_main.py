@@ -37,18 +37,18 @@ def gui():
     # mapShp = True
 
     # Hard coding for development
-    seg_model = 'RockMapper_20251117_v2'
-    inDir = r'/mnt/c/Users/cbodine/Desktop/KenchreaiMosaic'
+    seg_model = 'RockMapper_20261201_v3'
+    inDir = r'Z:\Rockmapper_v3\TestRockmapper\mosaic'
     mosaicFileType = '.tif'
-    outDirTop = r'/mnt/c/Users/cbodine/Desktop/KenchreaiRockmapper'
-    projName = 'kenchreai_rockmapper'
+    outDirTop = r'Z:\Rockmapper_v3\TestRockmapper'
+    projName = 'rockmapper_v3_test'
     mapRast = True
     mapShp = True
 
-    epsg = 2100
+    epsg = 32615
 
-    windowSize_m = (18, 18)
-    window_stride = 18
+    windowSize_m = (24, 24)
+    window_stride = 6
     minArea_percent = 0.75
     threadCnt = 0.75
 
@@ -75,6 +75,8 @@ def gui():
     if seg_model == 'RockMapper_20250628_v1':
         modelDir = os.path.join(modelDir, seg_model)
     elif seg_model == 'RockMapper_20251117_v2':
+        modelDir = os.path.join(modelDir, seg_model)
+    elif seg_model == 'RockMapper_20261201_v3':
         modelDir = os.path.join(modelDir, seg_model)
     else:
         raise ValueError('seg_model not recognized: {}'.format(seg_model))

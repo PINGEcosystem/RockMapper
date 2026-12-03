@@ -16,19 +16,16 @@ dependencies:
   - rasterio
   - h5py
   - pip
-  - tqdm
   - pip:
-      - --index-url https://download.pytorch.org/whl/cpu
-      - torch
-      - torchvision
-      - torchaudio
+      - --index-url https://download.pytorch.org/whl/cu126
       - --extra-index-url https://pypi.org/simple
+      - torch==2.14.0+cu126
+      - torchvision==0.29.1+cu126
+      - transformers[torch]<5
       - pingseg
       - pingtile
       - rockmapper
       - doodleverse_utils
       - psutil
-      - transformers<5
       - opencv-python
       - rsa
-      - freesimplegui

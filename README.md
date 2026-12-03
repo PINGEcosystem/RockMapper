@@ -43,6 +43,8 @@ Wolfenkoehler, W., and Long, J., 2026, Substrate classifications of three rivers
     conda activate rockmapper
     python -m rockmapper
     ```
+   Alternatively, activate the `pingwizard` environment, run `python -m pingwizard`,
+   and select **RockMapper**. PINGInstaller sets up that separate environment.
 2. Choose the folder containing the input mosaics and an existing output folder. Mosaics matching the specified extension are found recursively.
 3. Enter a project name, choose a model and output formats, and adjust the processing parameters. The EPSG code should identify a projected coordinate system in metres. Models are downloaded automatically if needed.
 4. Optionally click **Save Defaults** to reuse the current settings the next time you open RockMapper. The settings are stored in `~/.rockmapper/user_params.json`; saving does not start processing or validate the input files.
@@ -51,3 +53,11 @@ Wolfenkoehler, W., and Long, J., 2026, Substrate classifications of three rivers
 The processing workflow **deletes an existing project folder and all of its contents** before starting. The GUI asks for confirmation first; choose a different project name to keep an existing project. Input and project folders must not contain one another.
 
 Before saving your own defaults, the initial folder paths and processing parameters reflect the current development configuration; change them for your data before running. If saved defaults cannot be loaded, RockMapper reports the error and uses the built-in defaults.
+
+The GPU environment is named `rockmapper_torch_gpu`. Older GPU configuration
+files named it `carpscouter-gpu`; the installer creates the corrected environment
+instead of changing or deleting that older environment.
+The GPU environment pins the PyTorch CUDA 12.6 wheels: the CUDA 13 build was
+observed to crash during GPU initialization in WSL. Both pip indexes apply to
+all pip requirements, so the CUDA index alone does not prevent pip from selecting
+a newer PyTorch build from PyPI.

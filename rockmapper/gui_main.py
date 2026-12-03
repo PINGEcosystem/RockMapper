@@ -35,7 +35,7 @@ DEFAULTS = {
     'window_stride': '6',
     'minArea_percent': '0.75',
     'threadCnt': '0.75',
-    'predBatchSize': '10',
+    'predBatchSize': '30',
     'minPatchSize': '18',
     'smoothShp': True,
     'smoothTol_m': '0.3',

@@ -38,13 +38,24 @@ Wolfenkoehler, W., and Long, J., 2026, Substrate classifications of three rivers
 
 ## Usage
 
-1. Open a Miniforge prompt and activate the RockMapper environment:
+1. Launch RockMapper: RockMapper can be launched in several ways.
+    
+    a. PINGWizard via Desktop Shorcut [Recommended first] - Double click `PINGWizard.bat` on your desktop (or where you saved it).
+
+    b. PINGWizard via Miniforge prompt [Recommended second]:
     ```
-    conda activate rockmapper
-    python -m rockmapper
+    conda run -n pingwizard python -m pingwizard
+    ````
+
+    Then select RockMapper from the Utility drop down and click `RockMapper` button.
+
+    OR
+
+    c. Bypass PINGWizard [Recommended last]:
     ```
-   Alternatively, activate the `pingwizard` environment, run `python -m pingwizard`,
-   and select **RockMapper**. PINGInstaller sets up that separate environment.
+    conda run -n rockmapper_torch python -m rockmapper
+    ```
+
 2. Choose the folder containing the input mosaics and an existing output folder. Mosaics matching the specified extension are found recursively.
 3. Enter a project name, choose a model and output formats, and adjust the processing parameters. The EPSG code should identify a projected coordinate system in metres. Models are downloaded automatically if needed.
 4. Optionally click **Save Defaults** to reuse the current settings the next time you open RockMapper. The settings are stored in `~/.rockmapper/user_params.json`; saving does not start processing or validate the input files.

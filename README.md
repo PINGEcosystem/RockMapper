@@ -29,7 +29,7 @@ Wolfenkoehler, W., and Long, J., 2026, Substrate classifications of three rivers
 2. Open the Miniforge prompt.
 3. Install `PINGInstaller`:
     ```
-    pip install --force-reinstall pinginstaller
+    pip install --no-cache-dir pinginstaller
     ```
 4. Install `RockMapper`:
     ```

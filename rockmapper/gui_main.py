@@ -13,8 +13,8 @@ from datetime import timedelta
 
 
 MODEL_NAMES = (
-    'RockMapper_20250628_v1',
-    'RockMapper_20251117_v2',
+    # 'RockMapper_20250628_v1',
+    # 'RockMapper_20251117_v2',
     'RockMapper_20261201_v3',
 )
 UTILS_DIR = os.path.join(os.path.expanduser('~'), '.rockmapper')

@@ -285,28 +285,32 @@ def gui():
             try:
                 params = _parameters(values)
             except ValueError as exc:
-                sg.popup_error(str(exc), title='Invalid parameters')
+                sg.popup_error(str(exc), title='Invalid parameters', background_color='light red')
                 continue
             project = os.path.join(params['outDirTop'], params['projName'])
             if os.path.exists(project):
                 answer = sg.popup_yes_no(
                     'The existing project folder and ALL of its contents will be deleted:\n\n'
-                    '{}\n\nContinue?'.format(project), title='Confirm overwrite')
+                    '{}\n\nContinue?'.format(project), title='Confirm overwrite', background_color='#F5EC00', text_color='black')
                 if answer != 'Yes':
                     continue
             running = True
             window['-RUN-'].update(disabled=True)
             window['-STATUS-'].update('Processing... See the launching terminal for progress.')
+            # Hide window
+            window.minimize()
             threading.Thread(target=_run_processing, args=(window, params), daemon=False).start()
         elif event == '-FINISHED-':
+            # Reopen window and update status
+            window.normal()
             running = False
             window['-RUN-'].update(disabled=False)
             if values[event] is not None:
                 window['-STATUS-'].update('Processing failed. See the terminal for details.')
-                sg.popup_error('Processing failed:\n{}'.format(values[event]), title='RockMapper')
+                sg.popup_error('Processing failed:\n{}'.format(values[event]), title='RockMapper', background_color="#BA271D", text_color='white')
             else:
                 window['-STATUS-'].update('Processing complete.')
-                sg.popup('Processing complete.', title='RockMapper')
+                sg.popup('Processing complete.', title='RockMapper', background_color="#2F9243", text_color='white')
     window.close()
 
 

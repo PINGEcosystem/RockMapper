@@ -1,15 +1,15 @@
 # <img width="100" height="100" alt="RockMapper logo" src="https://github.com/user-attachments/assets/b79cfeb7-396e-42ae-9867-8abff79679f2" /> RockMapper
 
 [![PyPI - Version](https://img.shields.io/pypi/v/rockmapper?style=flat-square&label=Latest%20Version%20(PyPi))](https://pypi.org/project/rockmapper/)
-[![GitHub last commit](https://img.shields.io/github/last-commit/PINGEcosystem/GhostVision)](https://github.com/PINGEcosystem/GhostVision/commits)
-[![GitHub commit activity](https://img.shields.io/github/commit-activity/m/PINGEcosystem/GhostVision)](https://github.com/PINGEcosystem/GhostVision/commits)
-[![GitHub](https://img.shields.io/github/license/PINGEcosystem/GhostVision)](https://github.com/PINGEcosystem/GhostVision/blob/main/LICENSE)
+[![GitHub last commit](https://img.shields.io/github/last-commit/PINGEcosystem/RockMapper)](https://github.com/PINGEcosystem/RockMapper/commits)
+[![GitHub commit activity](https://img.shields.io/github/commit-activity/m/PINGEcosystem/RockMapper)](https://github.com/PINGEcosystem/RockMapper/commits)
+[![GitHub](https://img.shields.io/github/license/PINGEcosystem/RockMapper)](https://github.com/PINGEcosystem/RockMapper/blob/main/LICENSE)
 
 Interface for predicting and mapping benthic habitat (substrates) from any side-scan sonar mosaic.
 
 ## Overview
 
-`RockMapper` is an open-source Python interface for automatically predicting and mapping rock from any side-scan sonar mosaic(s). `RockMapper` leverages SegFormer pre-trained models fine-tuned with [Segmentation Gym](https://github.com/Doodleverse/segmentation_gym) to automatically classify "rocky" substrate- defined as any hard particle greater than 2 mm in size. `RockMapper` uses the Udden-Wentworth grain size scale when classifying substrate into four classes: other (fines <2mm), gravel (2mm - 64mm), boulder/cobble (>64mm ), and bedrock (unfractured hard substrates) (Wentworth 1922).
+`RockMapper` is an open-source Python interface for automatically predicting and mapping rock from any side-scan sonar mosaic(s). `RockMapper` leverages fine-tuned [SegFormer](https://github.com/NVlabs/SegFormer) pre-trained models to automatically classify "rocky" substrate- defined as any hard particle greater than 2 mm in size. `RockMapper` uses the Udden-Wentworth grain size scale when classifying substrate into four classes: other (fines <2mm), gravel (2mm - 64mm), boulder/cobble (>64mm ), and bedrock (unfractured hard substrates) (Wentworth 1922).
 
 ## Published Documentation
 
@@ -17,21 +17,26 @@ Interface for predicting and mapping benthic habitat (substrates) from any side-
 
 Wolfenkoehler, W. A., Bodine, C. S., & Long, J. M. (forthcoming). Evaluating `RockMapper`: A software to automatically map aquatic substrate from sonar images.
 
-In this study `RockMapper` was evaluated by comparing output maps to those made by manual methods, allowing future substrate delineators to better understand the potential strengths or limitations of each approach. `RockMapper` mapping resulted in similar accuracy to manual methods, which ranged between 61-98%, while also saving ~ 11 minutes per hectare of manual delineation time. Additionally, `RockMapper` appeared to generalize well to new rivers, indicating reproducibility to unseen datasets.
+<!-- In this study `RockMapper` was evaluated by comparing output maps to those made by manual methods, allowing future substrate delineators to better understand the potential strengths or limitations of each approach. `RockMapper` mapping resulted in similar accuracy to manual methods, which ranged between 61-98%, while also saving ~ 11 minutes per hectare of manual delineation time. Additionally, `RockMapper` appeared to generalize well to new rivers, indicating reproducibility to unseen datasets. -->
 
-### Model Training Data
+*Accuracy and performance details forthcoming.*
+
+### Model Training Data (georeferenced)
 
 Wolfenkoehler, W., and Long, J., 2026, Substrate classifications of three rivers in eastern Oklahoma: U.S. Geological Survey data release, https://doi.org/10.5066/P1CZGXSF
 
+### AI-Compliant Dataset
+*Forthcoming*
+
 ## Installation
 
-1. Install [Miniforge](https://conda-forge.org/download/).
-2. Open the Miniforge prompt.
-3. Install `PINGInstaller`:
+1. Install [Miniforge](https://conda-forge.org/download/). Additional information available on the [PINGMapper Website](https://cameronbodine.github.io/PINGMapper/docs/gettingstarted/Installation.html#step-1---install-miniforge).
+2. Open the Miniforge prompt. [More Info](https://cameronbodine.github.io/PINGMapper/docs/gettingstarted/Installation.html#step-2---open-miniforge-prompt)
+3. Install `PINGInstaller` with the following command:
     ```
     pip install --no-cache-dir pinginstaller
     ```
-4. Install `RockMapper`:
+4. Install `RockMapper` with the following command:
     ```
     python -m pinginstaller rockmapper
     ```
@@ -40,9 +45,9 @@ Wolfenkoehler, W., and Long, J., 2026, Substrate classifications of three rivers
 
 1. Launch RockMapper: RockMapper can be launched in several ways.
     
-    a. PINGWizard via Desktop Shorcut [Recommended first] - Double click `PINGWizard.bat` on your desktop (or where you saved it).
+    a. PINGWizard via Desktop Shorcut **[Recommended]** - Double click `PINGWizard.bat` on your desktop (or where you saved it).
 
-    b. PINGWizard via Miniforge prompt [Recommended second]:
+    b. PINGWizard via Miniforge prompt *[Recommended second]*:
     ```
     conda run -n pingwizard python -m pingwizard
     ````
@@ -51,7 +56,7 @@ Wolfenkoehler, W., and Long, J., 2026, Substrate classifications of three rivers
 
     OR
 
-    c. Bypass PINGWizard [Recommended last]:
+    c. Bypass PINGWizard *[Recommended last]*:
     ```
     conda run -n rockmapper_torch python -m rockmapper
     ```

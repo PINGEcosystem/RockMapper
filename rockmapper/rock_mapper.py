@@ -20,7 +20,6 @@ pingTilePath = os.path.abspath(pingTilePath)
 sys.path.insert(0, pingTilePath)
 sys.path.insert(0, 'src')
 
-from pingtile.model_preparation import prepare_mapper_model
 
 pingSegPath = os.path.normpath('../PINGSeg')
 pingSegPath = os.path.abspath(pingSegPath)
@@ -53,10 +52,10 @@ def do_work(
             minPatchSize: float=3,
             smoothShp: bool=False,
             smoothTol_m: float=0.5,
+            mapProb: bool=False,
+            shpStats: bool=False,
         ):
 
-    prepare_mapper_model(modelDir, 'RockMapper')
-    from rockmapper.utils import printUsage
     from pingtile.mapper_workflow import run_mapper_workflow
 
     def _predict_tiles_rock(imagesDF, modelDir, out_npz, predBatchSize, threadCnt, image_norm_method=None):
@@ -122,7 +121,8 @@ def do_work(
         minPatchSize=minPatchSize,
         smoothShp=smoothShp,
         smoothTol_m=smoothTol_m,
-        print_usage=printUsage,
+        mapProb=mapProb,
+        shpStats=shpStats,
         predict_tiles=_predict_tiles_rock,
     )
 

@@ -27,7 +27,7 @@ import geopandas as gpd
 from joblib import Parallel, delayed
 from tqdm import tqdm
 
-from rockmapper.utils import printUsage#, avg_npz_files, map_npzs
+from pingtile.utils import printUsage#, avg_npz_files, map_npzs
 debug = True
 
 pingSegPath = os.path.normpath('../PINGSeg')

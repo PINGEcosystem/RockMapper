@@ -29,6 +29,8 @@ DEFAULTS = {
     'projName': 'rockmapper_v3_test',
     'mapRast': True,
     'mapShp': True,
+    'mapProb': False,
+    'shpStats': False,
     'epsg': '32615',
     'window_width': '24',
     'window_height': '24',
@@ -127,8 +129,10 @@ def _parameters(values):
     if not any(os.path.isfile(path) for path in
                glob.iglob(os.path.join(in_dir, '**', '*' + extension), recursive=True)):
         raise ValueError('No mosaics matching *{} were found in the input folder.'.format(extension))
-    if not values['mapRast'] and not values['mapShp']:
-        raise ValueError('Select at least one output: raster or shapefile.')
+    if not values['mapRast'] and not values['mapShp'] and not values['mapProb']:
+        raise ValueError('Select at least one output: raster, shapefile or class probability rasters.')
+    if values['shpStats'] and not values['mapShp']:
+        raise ValueError('Patch probability statistics require the shapefile export.')
 
     def integer(key, label):
         try:
@@ -167,6 +171,8 @@ def _parameters(values):
         'mosaicFileType': extension,
         'mapRast': values['mapRast'],
         'mapShp': values['mapShp'],
+        'mapProb': values['mapProb'],
+        'shpStats': values['shpStats'],
         'epsg': integer('epsg', 'EPSG code'),
         'windowSize_m': (width, height),
         'window_stride': integer('window_stride', 'Window stride'),
@@ -235,6 +241,10 @@ def gui():
                   readonly=True, size=(30, 1), tooltip='Models are downloaded automatically if needed.')],
         [sg.Checkbox('Export raster', default=defaults['mapRast'], key='mapRast'),
          sg.Checkbox('Export shapefile', default=defaults['mapShp'], key='mapShp')],
+        [sg.Checkbox('Export class probability rasters', default=defaults['mapProb'], key='mapProb',
+                     tooltip='One raster of probabilities (0-1) for each class.'),
+         sg.Checkbox('Add class probability stats to shapefile', default=defaults['shpStats'], key='shpStats',
+                     tooltip='Average, standard deviation, median, min and max of each class for every patch.')],
         [sg.Checkbox('Keep individual maps for each mosaic', default=defaults['keepIndividualMaps'],
                      key='keepIndividualMaps',
                      tooltip='Process each source mosaic separately rather than combining them.')],

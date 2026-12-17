@@ -15,14 +15,15 @@ from datetime import timedelta
 MODEL_NAMES = (
     # 'RockMapper_20250628_v1',
     # 'RockMapper_20251117_v2',
-    'RockMapper_20261201_v3',
+    # 'RockMapper_20261201_v3',
+    'RockMapper_20261201_v3.0.1',
 )
 UTILS_DIR = os.path.join(os.path.expanduser('~'), '.rockmapper')
 USER_DEFAULTS = os.path.join(UTILS_DIR, 'user_params.json')
 
 # Preserve the current development settings as editable initial values.
 DEFAULTS = {
-    'seg_model': 'RockMapper_20261201_v3',
+    'seg_model': 'RockMapper_20261201_v3.0.1',
     'inDir': r'Z:\scratch\rockmapper\mosaics',
     'mosaicFileType': '.tif',
     'outDirTop': r'Z:\scratch\rockmapper\test_20261202',
@@ -38,7 +39,7 @@ DEFAULTS = {
     'minArea_percent': '0.75',
     'threadCnt': '0.75',
     'predBatchSize': '30',
-    'minPatchSize': '18',
+    'minPatchSize': '5',
     'smoothShp': True,
     'smoothTol_m': '0.3',
     'deleteIntData': True,
